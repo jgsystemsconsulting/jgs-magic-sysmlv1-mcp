@@ -27,6 +27,9 @@ class _TokenFileAuth(httpx.Auth):
         self._static_token = static_token
 
     def _current_token(self) -> str | None:
+        # Explicit static (env) token wins over the rotating token file.
+        if self._static_token:
+            return self._static_token
         if self._token_file is not None:
             try:
                 tok = self._token_file.read_text(encoding="utf-8").strip()
@@ -60,6 +63,10 @@ class HttpClient:
         timeout_seconds: float = 30.0,
     ) -> None:
         self._endpoint = endpoint.rstrip("/")
+        # DomainConfig endpoints already end in /v1; bare endpoints do not. Strip
+        # a trailing /v1 so appending it below never yields /v1/v1.
+        if self._endpoint.endswith("/v1"):
+            self._endpoint = self._endpoint[: -len("/v1")]
         auth = _TokenFileAuth(token_file=token_file, static_token=token)
         self._client = httpx.AsyncClient(
             base_url=self._endpoint + "/v1",
@@ -85,7 +92,7 @@ class HttpClient:
             resp = await self._client.get("/ping")
         except httpx.ConnectError as ce:
             raise BridgeError({
-                "type": "https://jgs-sysmlv1-mcp/errors/plugin-not-running",
+                "type": "https://jgsc-sysmlv1-mcp/errors/plugin-not-running",
                 "title": "Plugin not running",
                 "status": 503,
                 "detail": f"could not connect to v1 bridge at {self._endpoint}: {ce}",
@@ -135,15 +142,6 @@ class HttpClient:
         # Bridge template add_trace expects params {client_id, supplier_id}.
         return await self._run_template(
             'add_trace', client_id=source_id, supplier_id=target_id)
-
-    async def list_layout_styles(self, diagram_id: str) -> dict[str, Any]:
-        return await self._run_template('list_layout_styles', diagram_id=diagram_id)
-
-    async def compare_layout_styles(self, diagram_id: str) -> dict[str, Any]:
-        return await self._run_template('compare_layout_styles', diagram_id=diagram_id)
-
-    async def get_edit_history(self, element_id: str) -> dict[str, Any]:
-        return await self._run_template('get_edit_history', element_id=element_id)
 
     # -----------------------------------------------------------------
     # Sprint 3 additions
@@ -225,12 +223,22 @@ class HttpClient:
         body = {"template": template_name, "params": params}
         resp = await self._client.post("/macros/execute-template", json=body)
         wrapper = self._check_and_parse(resp)  # raises on HTTP error
+        if not isinstance(wrapper, dict) or "success" not in wrapper:
+            raise RuntimeError(
+                f"Template '{template_name}' returned malformed wrapper "
+                f"(missing 'success' key): {str(wrapper)[:200]!r}"
+            )
         if wrapper.get("success") is False:
             raise RuntimeError(
                 f"Template '{template_name}' failed on Java side: {wrapper.get('output', '(no output)')}"
             )
+        if "result" not in wrapper:
+            raise RuntimeError(
+                f"Template '{template_name}' returned malformed wrapper "
+                f"(missing 'result' key): {str(wrapper)[:200]!r}"
+            )
         import json as _json
-        raw = wrapper.get("result", "{}")
+        raw = wrapper.get("result")
         try:
             return _json.loads(raw) if isinstance(raw, str) else raw
         except _json.JSONDecodeError as exc:
@@ -471,6 +479,7 @@ class HttpClient:
     async def export_diagram_image(self, diagram_id: str) -> dict[str, Any]:
         return await self._run_template("export_diagram_image", diagram_id=diagram_id)
 
+    # Diagram layout styles are global options, not per-diagram: no diagram_id param.
     async def list_layout_styles(self) -> dict[str, Any]:
         return await self._run_template("list_layout_styles")
 
@@ -611,12 +620,22 @@ class HttpClient:
 
     def _check_and_parse(self, resp: httpx.Response) -> dict[str, Any]:
         if 200 <= resp.status_code < 300:
-            return resp.json()
+            if not resp.content.strip():
+                return {}
+            try:
+                return resp.json()
+            except Exception as exc:
+                raise BridgeError({
+                    "type": "https://jgsc-sysmlv1-mcp/errors/unknown",
+                    "title": "Bridge returned non-JSON success body",
+                    "status": resp.status_code,
+                    "detail": resp.text[:500],
+                }) from exc
         try:
             problem = resp.json()
         except Exception:
             problem = {
-                "type": "https://jgs-sysmlv1-mcp/errors/unknown",
+                "type": "https://jgsc-sysmlv1-mcp/errors/unknown",
                 "title": "Unknown bridge error",
                 "status": resp.status_code,
                 "detail": resp.text[:500],

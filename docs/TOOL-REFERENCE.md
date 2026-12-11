@@ -122,14 +122,14 @@ Element creation, structural writes, state machine and sequence diagram authorin
 | `create_association` | Create a UML Association between two classifiers. | PRO |
 | `create_association_block` | Create a SysML Association Block (AssociationClass + Block stereotype). | PRO |
 | `create_flow_specification` | Create a SysML FlowSpecification (Interface + FlowSpecification stereotype). | PRO |
-| `create_flow_property` | Create a SysML FlowProperty. direction: in \ | out \ | PRO | `parent_id: str`, `name: str`, `direction: str` |
+| `create_flow_property` | Create a SysML FlowProperty. direction: in \| out \|. | PRO |
 | `create_constraint_property` | Create a ConstraintProperty typed by a ConstraintBlock. | PRO |
 | `set_encapsulated` | Set the isEncapsulated tagged value on a Block. value: 'true' or 'false'. | PRO |
 | `set_item_flow_conveyed` | Set the conveyed Classifier on a SysML ItemFlow. | PRO |
 | `create_interaction` | Create a UML Interaction (container for sequence diagram content). | PRO |
 | `create_lifeline` | Create a Lifeline inside a UML Interaction. | PRO |
 | `create_message` | Create a Message between two Lifelines in an Interaction. Creates send/receive occurrence specs automatically. | PRO |
-| `create_combined_fragment` | Create a CombinedFragment in an Interaction. operator: alt \ | opt \ | break \ | par \ | seq \ | strict \ | neg. | PRO | `interaction_id: str`, `name: str`, `operator: str` |
+| `create_combined_fragment` | Create a CombinedFragment in an Interaction. operator: alt \| opt \| break \| par \| seq \| strict \| neg. | PRO |
 | `get_standard_library_types` | Return the available standard library DataTypes from the open project. | FREE |
 
 ---
@@ -147,7 +147,8 @@ Element rename, delete, move, and property updates. Source: `modify_tools.py`.
 | `set_type` | Set the type of a TypedElement (Property, Parameter, Port, etc.). | PRO |
 | `set_multiplicity` | Set multiplicity bounds on a MultiplicityElement. Use -1 for upper=*. | PRO |
 | `set_value` | Set the default value of a Property as a LiteralString. | PRO |
-| `set_constraint` | Create a Constraint with an OpaqueExpression body on parent_id. | PRO | None = None` |
+| `set_constraint` | Create a Constraint with an OpaqueExpression body on parent_id. | PRO |
+| `set_aggregation` | Set a Property's UML aggregation: composite (part), shared, or none (reference). | PRO |
 | `set_property` | Set a tagged value (stereotype property) on an element via TagsHelper. | PRO |
 | `apply_stereotype` | Apply a stereotype to an element by its qualified name. | PRO |
 | `remove_stereotype` | Remove a stereotype from an element by its qualified name. | PRO |

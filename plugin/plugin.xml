@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <plugin id="com.jgsc.magicmcp.sysmlv1"
         name="JGS SysML v1 MCP Bridge"
-        version="0.1.0"
+        version="0.1.2"
         provider-name="JG Systems Consulting Ltd."
         class="com.jgsc.magicmcp.sysmlv1.JgsSysmlV1BridgePlugin">
     <requires>

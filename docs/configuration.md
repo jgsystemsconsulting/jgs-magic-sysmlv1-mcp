@@ -40,7 +40,9 @@ Every session starts in **READ** tier (no model mutations possible). Write capab
 |---|---|---|
 | `enable_writes(secret)` | Elevate to WRITE tier | PRO or higher |
 | `enable_dangerous_writes(secret)` | Elevate to DANGEROUS tier | ENTERPRISE |
-| `disable_writes()` | Step back to READ tier | Any |
+| `enable_dev_mode(secret)` | Elevate to DEV mode (Groovy execution) | PRO or higher |
+| `disable_dev_mode(secret)` | Step back from DEV mode | PRO or higher |
+| `disable_writes(secret)` | Step back to READ tier | PRO or higher |
 | `get_safety_state` | Inspect current tier, session ceiling, remaining elevations | Any |
 | `get_licence` | Return customer name, tier, seat count, and expiry | Any |
 

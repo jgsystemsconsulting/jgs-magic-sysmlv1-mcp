@@ -16,6 +16,6 @@ class V1BridgeClient(HttpClient):
     def __init__(self, config: DomainConfig) -> None:
         super().__init__(
             config.endpoint,
-            token=config.bearer_token,
+            token=config.bearer_token or config.write_token,
             token_file=config.bearer_token_path,
         )

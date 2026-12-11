@@ -84,7 +84,12 @@ def shrink_and_encode(b64_png: str, *, max_px: int | None = None, jpeg_quality: 
     longest = max(w, h)
     if longest > max_px:
         scale = max_px / longest
-        img = img.resize((round(w * scale), round(h * scale)), Image.Resampling.LANCZOS)
+        # Clamp to >=1px: extreme aspect ratios (e.g. 8192x1) would round to 0.
+        new_size = (max(1, round(w * scale)), max(1, round(h * scale)))
+        try:
+            img = img.resize(new_size, Image.Resampling.LANCZOS)
+        except ValueError as exc:
+            raise ImageDecodeError(f"image resize failed: {exc}") from exc
 
     out = io.BytesIO()
     img.save(out, format="JPEG", quality=jpeg_quality, optimize=True)

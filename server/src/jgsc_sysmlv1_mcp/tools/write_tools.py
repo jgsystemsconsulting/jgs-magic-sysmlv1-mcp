@@ -49,11 +49,7 @@ def register_write_v1_tools(server: DomainServer) -> None:
         """Create a UML Generalization from a specific to a general classifier."""
         return await server.client.create_generalization(specific_id, general_id)
 
-    @server.mcp.tool()
-    async def create_diagram(parent_id: str, name: str, kind: str) -> dict[str, Any]:
-        """Create a SysML diagram. kind: BDD, IBD, Parametric, Requirement, Activity, StateMachine, UseCase, Package, Sequence."""
-        return await server.client.create_diagram(parent_id, name, kind)
-
+    # create_diagram lives in diagram_tools. No duplicate here.
     @server.mcp.tool()
     async def create_package(parent_id: str, name: str) -> dict[str, Any]:
         """Create a UML Package under parent_id."""
@@ -155,21 +151,8 @@ def register_write_v1_tools(server: DomainServer) -> None:
         """Create a UML Trace dependency from source to target (StandardProfile)."""
         return await server.client.add_trace(source_id, target_id)
 
-    @server.mcp.tool()
-    async def list_layout_styles(diagram_id: str) -> dict[str, Any]:
-        """List available auto-layout styles for a diagram."""
-        return await server.client.list_layout_styles(diagram_id)
-
-    @server.mcp.tool()
-    async def compare_layout_styles(diagram_id: str) -> dict[str, Any]:
-        """Compare how each auto-layout style would affect a diagram."""
-        return await server.client.compare_layout_styles(diagram_id)
-
-    @server.mcp.tool()
-    async def get_edit_history(element_id: str) -> dict[str, Any]:
-        """Return the edit history (change log) for an element."""
-        return await server.client.get_edit_history(element_id)
-
+    # list_layout_styles / compare_layout_styles live in diagram_tools;
+    # get_edit_history lives in lifecycle_tools (max_entries). No duplicates here.
     @server.mcp.tool()
     async def create_association(parent_id: str, source_id: str, target_id: str, name: str = "") -> dict[str, Any]:
         """Create a UML Association between two classifiers."""

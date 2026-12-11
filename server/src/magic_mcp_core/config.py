@@ -54,11 +54,15 @@ class BridgeConfig:
             )
 
         token = token_path.read_text(encoding="utf-8").strip()
+        if not token:
+            raise ConfigError(f"token file {token_path} is empty; is the Cameo plugin running?")
         port_raw = port_path.read_text(encoding="utf-8").strip()
         try:
             port = int(port_raw)
         except ValueError as e:
             raise ConfigError(f"port file {port_path} is not a valid integer: {port_raw!r}") from e
+        if not 1 <= port <= 65535:
+            raise ConfigError(f"port file {port_path} port out of range 1-65535: {port}")
 
         write_secret = os.environ.get("JGS_V2_WRITE_SECRET") or None
 
@@ -193,7 +197,9 @@ class DomainConfig:
             or None
         )
 
-        # Static token from env (manual override — only used when token_file can't be read).
+        # Tier 1 (explicit env) wins over tier 2 (file); tier 3 falls back to write_token below.
+        # ponytail: bearer_token_path is suppressed when env token set so HttpClient's
+        # per-request file read can never override the explicit env token.
         bearer_token = os.environ.get("JGS_V1_TOKEN") or None
 
         # Token file rotates on every MSOSA restart; HttpClient re-reads it per-request.
@@ -213,6 +219,15 @@ class DomainConfig:
         else:
             token_path = generic
         bearer_token_path: Optional[Path] = token_path if token_path.exists() else None
+        if bearer_token:
+            bearer_token_path = None
+        elif bearer_token_path is not None:
+            if not bearer_token_path.read_text(encoding="utf-8").strip():
+                raise ConfigError(
+                    f"token file {bearer_token_path} is empty; is the Cameo plugin running?"
+                )
+        if not bearer_token and bearer_token_path is None:
+            bearer_token = write_token
 
         return cls(
             mcp_name="jgs-sysmlv1",

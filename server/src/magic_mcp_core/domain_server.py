@@ -53,8 +53,13 @@ class DomainServer:
         """
         tools = self.mcp._tool_manager._tools
         for name, tool in tools.items():
-            target_mcp._tool_manager.add_tool(tool.fn, name=name,
-                                              description=tool.description)
+            target_mcp._tool_manager.add_tool(
+                tool.fn, name=name, title=getattr(tool, "title", None),
+                description=tool.description,
+                annotations=getattr(tool, "annotations", None),
+                icons=getattr(tool, "icons", None),
+                meta=getattr(tool, "meta", None),
+            )
 
     def run_stdio(self) -> None:
         """Run the server over stdio (the standard MCP transport).

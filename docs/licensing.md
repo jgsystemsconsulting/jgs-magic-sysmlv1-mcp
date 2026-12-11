@@ -4,6 +4,8 @@ Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
 
 # JGS SysML v1 MCP Bridge: Licensing
 
+> Rendered version: [licensing.html](licensing.html) on the project site.
+
 ## Licence Tiers
 
 | Tier | Plugin JAR | Read tools | Write tools | Execute Groovy | Delete |
@@ -25,7 +27,7 @@ The plugin reads it on startup. Confirm it was detected with the `get_licence` M
 ## Verify Your Licence
 
 ```bash
-python tools/verify_licence.py path/to/jgsc-sysmlv1-pro.licence
+python tools/verify_licence.py --pub path/to/jgs-sysmlv1.pub path/to/jgsc-sysmlv1-pro.licence
 ```
 
 Expected output: `Licence valid: customer=..., tier=..., seats=..., expires=...`

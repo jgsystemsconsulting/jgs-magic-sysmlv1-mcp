@@ -28,7 +28,7 @@ few desktop steps it cannot do for you.
 ```text
 You are installing jgs-magic-sysmlv1-mcp, a proprietary MCP bridge (JG Systems Consulting
 Ltd.) that lets MCP clients work with live SysML v1 models in CATIA Magic Systems of
-Systems Architect (MSOSA 2026x). Repository: https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp (version 0.1.1).
+Systems Architect (MSOSA 2026x). Repository: https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp (version 0.1.2).
 Do this in order:
 
 1. Read README.md, docs/install.md, docs/configuration.md, and docs/licensing.md in
@@ -76,10 +76,10 @@ See [docs/install.md](docs/install.md) for full installation instructions.
 
 ## Usage
 
-[docs/usage.md](docs/usage.md) walks the first session and the everyday
-workflows: exploring the model, auditing requirement coverage, authoring a
-change under a PRO licence, and producing diagrams. The per-tool reference is
-[docs/TOOL-REFERENCE.md](docs/TOOL-REFERENCE.md).
+[docs/TOOL-REFERENCE.md](docs/TOOL-REFERENCE.md) is the per-tool reference,
+and [docs/install.md](docs/install.md) plus
+[docs/configuration.md](docs/configuration.md) cover setup and configuration.
+The same pages render on the project site with the full tool catalogue.
 
 ## Requirements
 

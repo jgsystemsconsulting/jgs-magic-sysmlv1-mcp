@@ -4,6 +4,8 @@ Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
 
 # JGS SysML v1 MCP Bridge: Installation Guide
 
+> Rendered version: [install.html](install.html) on the project site.
+
 ## Prerequisites
 
 - CATIA Magic Systems of Systems Architect 2026x (installed and licensed)
@@ -65,7 +67,7 @@ com.jgsc.magicmcp.sysmlv1/jgs-pro/jgsc-sysmlv1-pro.licence
 Inspect it with the bundled tool:
 
 ```bash
-python tools/verify_licence.py path/to/jgsc-sysmlv1-pro.licence
+python tools/verify_licence.py --pub path/to/jgs-sysmlv1.pub path/to/jgsc-sysmlv1-pro.licence
 ```
 
 Expected output: `Licence valid: customer=..., tier=..., seats=..., expires=...`
@@ -103,10 +105,9 @@ Copy `examples/.mcp.json.example` to your project root as `.mcp.json` and adjust
 }
 ```
 
-> **Tip:** If your venv Python is not on PATH, point `command` at the venv interpreter,
-> e.g. `"command": "~/.jgsc-sysmlv1/venv/bin/python"` (macOS/Linux, expand `~` to your
-> home directory) or `"command": "%USERPROFILE%\\.jgsc-sysmlv1\\venv\\Scripts\\python.exe"`
-> (Windows, expand the variable).
+> **Tip:** If your venv Python is not on PATH, use the full path to the interpreter, e.g.
+> `"command": "$HOME/.jgsc-sysmlv1/venv/bin/python"` (macOS/Linux)
+> or `"command": "C:\\Users\\you\\.jgsc-sysmlv1\\venv\\Scripts\\python.exe"` (Windows).
 
 ## Step 6: Start CATIA Magic and Verify
 

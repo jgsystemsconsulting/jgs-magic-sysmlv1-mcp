@@ -458,7 +458,9 @@ class BridgeHttpClient:
         short-circuit before the HTTP layer, so hitting the cache does NOT
         trigger the request-hook invalidation.
         """
-        params_key = tuple(sorted(params.items()))
+        # JSON-encode so unhashable param values (list/dict) yield a hashable key.
+        import json as _json
+        params_key = _json.dumps(params, sort_keys=True, default=str)
 
         # Library templates are immutable — serve from cache on repeat calls.
         if template in _LIBRARY_TEMPLATES:
@@ -797,7 +799,17 @@ class BridgeHttpClient:
 
     def _check_and_parse(self, resp: httpx.Response) -> dict[str, Any]:
         if 200 <= resp.status_code < 300:
-            return resp.json()
+            if not resp.content.strip():
+                return {}
+            try:
+                return resp.json()
+            except Exception as exc:
+                raise BridgeError({
+                    "type": "https://jgs-sysmlv2-mcp/errors/unknown",
+                    "title": "Bridge returned non-JSON success body",
+                    "status": resp.status_code,
+                    "detail": resp.text[:500],
+                }) from exc
         try:
             problem = resp.json()
         except Exception:
