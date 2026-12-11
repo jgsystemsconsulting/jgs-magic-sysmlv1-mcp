@@ -1,183 +1,189 @@
-<!DOCTYPE html>
-<!--
-  Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
-  Maintained directly in this repository: edit here.
-  JGS brand & design system: dark engineering drafting-document aesthetic.
--->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230a0a0b'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='4' fill='none' stroke='%232a2d33'/%3E%3Ctext x='16' y='22' font-family='ui-monospace,monospace' font-size='15' font-weight='700' fill='%23e8ebf0' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<title>SysML v1 MCP Bridge for CATIA Magic | JG Systems</title>
-<meta name="description" content="Give Claude Code and any MCP agent live, air-gapped access to your SysML v1 models in CATIA Magic: query, audit, and edit them in plain English. No cloud, no model export.">
-<meta name="robots" content="index, follow">
-<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="author" content="JG Systems Consulting Ltd.">
-<link rel="canonical" href="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="JGS CATIA Magic MCP">
-<meta property="og:title" content="SysML v1 MCP Bridge for CATIA Magic: AI model access">
-<meta property="og:description" content="The AI comes to your model. Live, air-gapped SysML v1 access for Claude Code and any MCP agent. No cloud, no export.">
-<meta property="og:url" content="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SysML v1 MCP Bridge for CATIA Magic">
-<meta name="twitter:description" content="Live, air-gapped AI access to SysML v1 models in CATIA Magic. 130+ tools. No cloud, no export.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "JGS SysML v1 MCP Bridge",
-  "applicationCategory": "DeveloperApplication",
-  "applicationSubCategory": "Model-Based Systems Engineering",
-  "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "0.1.2",
-  "url": "https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/",
-  "description": "An MCP bridge that exposes live SysML v1 models in CATIA Magic to AI agents over a local, air-gapped connection.",
-  "author": { "@type": "Organization", "name": "JG Systems Consulting Ltd." },
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OnlineOnly", "url": "https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/", "description": "FREE tier: read-only model access, no licence file required" }
-}
-</script>
-<link rel="stylesheet" href="site.css">
-</head>
-<body>
-
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
-<header class="masthead">
-  <div class="row">
-    <span>CLASSIFICATION: <b>PUBLIC</b></span>
-    <span>LICENCE: <b>PROPRIETARY</b></span>
-    <span>DOC-ID: <b>JGS-MCP-V1</b></span>
-    <span>REV <b>0.1.2</b></span>
-    <span class="spacer"></span>
-    <nav aria-label="Site" class="site-nav">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="install.html">Install</a>
-      <a href="tools.html">Tools</a>
-      <a href="configuration.html">Configuration</a>
-      <a href="licensing.html">Licence</a>
-      <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">GitHub →</a>
-      <span class="label" style="margin:0">·</span>
-      <a href="#sec-problem" title="The problem">§01</a>
-      <a href="#sec-how" title="How it works">§02</a>
-      <a href="#sec-airgap" title="Why air-gapped matters">§03</a>
-      <a href="#sec-install" title="Install">§04</a>
-      <a href="#sec-tiers" title="Licence tiers">§05</a>
-      <a href="#sec-upgrade" title="Upgrade">§06</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap" id="main-content">
-
-  <section class="hero">
-    <p class="label">JG Systems Consulting Ltd. · CATIA Magic MCP</p>
-    <h1>Let your AI work on the SysML model it could never reach.</h1>
-    <p class="lede">
-      Your SysML v1 model lives inside CATIA Magic, and your AI assistant can't touch it. You
-      can't paste a 100,000-element model into a chat window, and you certainly can't send a
-      proprietary system design to the cloud. <strong>The JGS bridge brings the AI to the
-      model instead:</strong> it exposes your live project to Claude Code or any MCP agent over a
-      local, air-gapped connection, with 130+ tools to query, audit, and edit the real model in plain
-      English. Nothing leaves your machine.
-    </p>
-    <div class="btns">
-      <a class="btn primary" href="#install">Start free →</a>
-      <a class="btn ghost" href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">View on GitHub →</a>
-    </div>
-  </section>
-
-  <section aria-labelledby="sec-problem">
-    <div class="shead"><p class="label">§01</p><h2 id="sec-problem">The problem</h2></div>
-    <p class="lead-in">
-      MBSE models grow into tens of thousands of elements. Navigating them, auditing coverage, and
-      keeping requirements traceable is slow manual work, and the one tool that could help, your AI
-      assistant, is locked out. Two walls stand in the way.
-    </p>
-    <div class="grid cols-2" style="margin-top:24px">
-      <div class="cell"><h3>The model is too big to share</h3><p>A real SysML project won't fit in a prompt. Copy-pasting fragments loses the structure that matters: the relationships, allocations, and traceability.</p></div>
-      <div class="cell"><h3>The model is too sensitive to upload</h3><p>System designs are IP, often export-controlled. Sending them to a cloud LLM is a non-starter for defense, aerospace, and regulated programmes.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="sec-how">
-    <div class="shead"><p class="label">§02</p><h2 id="sec-how">How it works</h2></div>
-    <p class="lead-in">
-      A Java plugin runs inside CATIA Magic and exposes the live model as MCP tools over a local
-      HTTP connection. Your agent calls those tools directly, reading and (with a PRO licence)
-      writing the actual model, in its own v1-native vocabulary.
-    </p>
-    <div class="grid cols-3" style="margin-top:24px">
-      <div class="cell"><h3>130+ model tools</h3><p>Find, inspect, navigate, audit, trace requirements, and edit blocks, ports, requirements, and diagrams. <a href="tools.html">Browse all tools by tier &rarr;</a></p></div>
-      <div class="cell"><h3>Plain-English driven</h3><p>Ask your agent in normal language; it maps the request to the right tools and works on the live model, not a stale export.</p></div>
-      <div class="cell"><h3>v1-native</h3><p>Speaks SysML v1 vocabulary throughout (Blocks, IBDs, flow ports, allocations) so results match the model you already have.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="sec-airgap">
-    <div class="shead"><p class="label">§03</p><h2 id="sec-airgap">Why air-gapped matters</h2></div>
-    <p class="lead-in">
-      The bridge binds to <code>127.0.0.1</code> only, validates its licence offline, and makes no
-      outbound network calls. Your model never leaves the workstation, which keeps the security
-      review short.
-    </p>
-    <div class="grid cols-3" style="margin-top:24px">
-      <div class="cell"><h3>Local only</h3><p>Loopback connection; no cloud service, no telemetry, no data export.</p></div>
-      <div class="cell"><h3>Offline licence</h3><p>Ed25519 signature checked locally, with no licence server to call home to.</p></div>
-      <div class="cell"><h3>Your tools, your rules</h3><p>Runs beside the CATIA Magic you already trust. Nothing new to expose to the network.</p></div>
-    </div>
-  </section>
-
-  <section id="install" aria-labelledby="sec-install">
-    <div class="shead"><p class="label">§04</p><h2 id="sec-install">Install</h2></div>
-    <div class="chain">
-      <div class="step"><span class="num">1</span><div><h3>Install the server</h3><p><code>pip install ./server</code>, then create your MCP client config from <code>examples/.mcp.json.example</code> (see <a href="install.html">docs/install</a>).</p></div></div>
-      <div class="step"><span class="num">2</span><div><h3>Place the plugin &amp; restart</h3><p>Copy <code>plugin/</code> into your CATIA Magic user plugins directory and restart MSOSA. This step runs on your desktop app, so an agent cannot do it for you.</p></div></div>
-      <div class="step"><span class="num">3</span><div><h3>Verify</h3><p>Call the <code>ping</code> tool. If it answers, the bridge is live. See <a href="configuration.html">configuration</a> if not.</p></div></div>
-    </div>
-    <pre><span class="c"># install the server (from the repo root), then place the plugin and restart MSOSA</span>
-pip install ./server</pre>
-    <p style="margin-top:14px; font-size:0.9rem; color:var(--mute);">Prefer your AI agent do it? The <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp#install-with-your-ai-agent">README</a> carries a paste-in install prompt.</p>
-  </section>
-
-  <section aria-labelledby="sec-tiers">
-    <div class="shead"><p class="label">§05</p><h2 id="sec-tiers">Licence tiers</h2></div>
-    <p class="lead-in">Start free with read-only access, no licence file. Upgrade when you want the
-      AI to <em>change</em> the model, not just read it.</p>
-    <div class="grid cols-3" style="margin-top:24px">
-      <div class="cell"><span class="tier">FREE</span><h3>Read &amp; audit</h3><p>Query, navigate, audit, and report on the live model. No licence file required.</p></div>
-      <div class="cell"><span class="tier">PRO</span><h3>Author &amp; edit</h3><p>Full write access: create and modify blocks, ports, requirements, relationships, and diagrams through your agent. Licence file required.</p></div>
-      <div class="cell"><span class="tier">ENTERPRISE</span><h3>Script &amp; scale</h3><p>Everything in PRO plus dangerous writes and Groovy scripting for power workflows. Licence file required.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="sec-upgrade">
-    <div class="cta">
-      <div class="shead"><p class="label">§06</p><h2 id="sec-upgrade">Let the AI write to the model, not just read it.</h2></div>
-      <p>The free tier reads your model. A PRO licence lets your agent author and refactor it:
-        create requirements, wire allocations, fix findings, draft diagrams. ENTERPRISE adds
-        scripting for repeatable, large-scale changes.</p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:support@jgsystemsconsulting.com?subject=PRO%20licence%20enquiry%20-%20jgs-magic-sysmlv1-mcp">Get a PRO licence →</a>
-        <a class="btn ghost" href="licensing.html">Compare tiers →</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="tblock">
-      <div><span class="label">Product</span><b>jgs-magic-sysmlv1-mcp</b></div>
-      <div><span class="label">Licence</span><b><a href="licensing.html">Proprietary · FREE / PRO / ENTERPRISE</a></b></div>
-      <div><span class="label">Repository</span><b><a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp</a></b></div>
-      <div><span class="label">Contact</span><b><a href="mailto:support@jgsystemsconsulting.com">support@jgsystemsconsulting.com</a></b></div>
-      <div><span class="label">Requires</span><b>CATIA Magic 2026x · Python 3.11+</b></div>
-      <div><span class="label">Revision</span><b>0.1.2</b></div>
-    </div>
-    <p class="foot-note">Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved. Tool catalogue generated from <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp/blob/main/docs/TOOL-REFERENCE.md">docs/TOOL-REFERENCE.md</a>.</p>
-  </footer>
-
-</main>
-</body>
-</html>
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
+  Maintained directly in this repository (standalone model): edit here.
+  JGS brand & design system: dark engineering drafting-document aesthetic.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SysML v1 MCP Bridge for CATIA Magic | JG Systems</title>
+<meta name="description" content="Give Claude Code and any MCP agent live, air-gapped access to your SysML v1 models in CATIA Magic: query, audit, and edit them in plain English. No cloud, no model export.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="JG Systems Consulting Ltd.">
+<link rel="canonical" href="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JGS CATIA Magic MCP">
+<meta property="og:title" content="SysML v1 MCP Bridge for CATIA Magic: AI model access">
+<meta property="og:description" content="The AI comes to your model. Live, air-gapped SysML v1 access for Claude Code and any MCP agent. No cloud, no export.">
+<meta property="og:url" content="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/">
+<meta property="og:image" content="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/images/og/og-magic-sysmlv1-mcp-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SysML v1 MCP Bridge for CATIA Magic">
+<meta name="twitter:description" content="Live, air-gapped AI access to SysML v1 models in CATIA Magic. 130+ tools. No cloud, no export.">
+<meta name="twitter:image" content="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/images/og/og-magic-sysmlv1-mcp-1200.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "JGS SysML v1 MCP Bridge",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Model-Based Systems Engineering",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "0.1.2",
+  "license": "https://labs.jgsystemsconsulting.com/licensing.html",
+  "url": "https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/",
+  "codeRepository": "https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp",
+  "description": "An MCP bridge that exposes live SysML v1 models in CATIA Magic to AI agents over a local, air-gapped connection.",
+  "author": { "@type": "Organization", "name": "JG Systems Consulting Ltd." },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OnlineOnly", "url": "https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/", "description": "FREE tier: read-only model access, no licence file required" }
+}
+</script>
+</head>
+<body>
+
+<header class="masthead"><div class="wrap">
+  <span>CLASSIFICATION: <b>PUBLIC</b></span>
+  <span>LICENCE: <b>Proprietary</b></span>
+  <span>DOC-ID: <b>JGS-MAGIC-SYSMLV1-MCP</b></span>
+  <span>REV <b>0.1.2</b></span>
+</div></header>
+
+<nav class="site" aria-label="Site"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="JG Systems Consulting home"><img src="images/jgs-emblem.png" alt="" width="28" height="28"></a>
+  <a href="#problem">The problem</a>
+  <a href="#how">How it works</a>
+  <a href="#airgap">Why air-gapped matters</a>
+  <a href="#install">Install</a>
+  <a href="#tiers">Licence tiers</a>
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="tools.html">Tools</a>
+  <a href="licensing.html">Licence</a>
+  <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">Repository</a>
+  <a href="https://labs.jgsystemsconsulting.com/licensing.html">Licensing</a>
+</div></nav>
+
+<main>
+<div class="hero"><div class="wrap">
+  <h1>Let your AI work on the SysML model it could never reach.</h1>
+  <p>
+    Your SysML v1 model lives inside CATIA Magic, and your AI assistant can't touch it. You
+    can't paste a 100,000-element model into a chat window, and you certainly can't send a
+    proprietary system design to the cloud. <strong>The JGS bridge brings the AI to the
+    model instead:</strong> it exposes your live project to Claude Code or any MCP agent over a
+    local, air-gapped connection, with 130+ tools to query, audit, and edit the real model in plain
+    English. Nothing leaves your machine.
+  </p>
+  <p class="sub">JG Systems Consulting Ltd. &middot; CATIA Magic MCP</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#install">Start free <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn-ghost" href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">View on GitHub <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <img src="title-card.png" width="1280" height="720" loading="eager"
+       alt="Skill overview card for jgs-magic-sysmlv1-mcp: MCP bridge bringing live, air-gapped SysML v1 models in CATIA Magic to Claude Code and any MCP agent."
+       style="margin-top:1.5rem;width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px">
+</div></div>
+
+<section id="problem" aria-labelledby="sec-problem"><div class="wrap">
+  <div class="shead"><span class="label">&sect;01 &middot; The problem</span><h2 id="sec-problem">The problem</h2></div>
+  <p class="lead">
+    MBSE models grow into tens of thousands of elements. Navigating them, auditing coverage, and
+    keeping requirements traceable is slow manual work, and the one tool that could help, your AI
+    assistant, is locked out. Two walls stand in the way.
+  </p>
+  <div class="grid g2" style="margin-top:1.5rem">
+    <div class="cell"><h3>The model is too big to share</h3><p>A real SysML project won't fit in a prompt. Copy-pasting fragments loses the structure that matters: the relationships, allocations, and traceability.</p></div>
+    <div class="cell"><h3>The model is too sensitive to upload</h3><p>System designs are IP, often export-controlled. Sending them to a cloud LLM is a non-starter for defense, aerospace, and regulated programmes.</p></div>
+  </div>
+</div></section>
+
+<section id="how" aria-labelledby="sec-how"><div class="wrap">
+  <div class="shead"><span class="label">&sect;02 &middot; How it works</span><h2 id="sec-how">How it works</h2></div>
+  <p class="lead">
+    A Java plugin runs inside CATIA Magic and exposes the live model as MCP tools over a local
+    HTTP connection. Your agent calls those tools directly, reading and (with a PRO licence)
+    writing the actual model, in its own v1-native vocabulary.
+  </p>
+  <div class="grid g3" style="margin-top:1.5rem">
+    <div class="cell"><h3>130+ model tools</h3><p>Find, inspect, navigate, audit, trace requirements, and edit blocks, ports, requirements, and diagrams. <a href="tools.html">Browse all tools by tier &rarr;</a></p></div>
+    <div class="cell"><h3>Plain-English driven</h3><p>Ask your agent in normal language; it maps the request to the right tools and works on the live model, not a stale export.</p></div>
+    <div class="cell"><h3>v1-native</h3><p>Speaks SysML v1 vocabulary throughout (Blocks, IBDs, flow ports, allocations) so results match the model you already have.</p></div>
+  </div>
+</div></section>
+
+<section id="airgap" aria-labelledby="sec-airgap"><div class="wrap">
+  <div class="shead"><span class="label">&sect;03 &middot; Why air-gapped matters</span><h2 id="sec-airgap">Why air-gapped matters</h2></div>
+  <p class="lead">
+    The bridge binds to <code>127.0.0.1</code> only, validates its licence offline, and makes no
+    outbound network calls. Your model never leaves the workstation, which keeps the security
+    review short.
+  </p>
+  <div class="grid g3" style="margin-top:1.5rem">
+    <div class="cell"><h3>Local only</h3><p>Loopback connection; no cloud service, no telemetry, no data export.</p></div>
+    <div class="cell"><h3>Offline licence</h3><p>Ed25519 signature checked locally, with no licence server to call home to.</p></div>
+    <div class="cell"><h3>Your tools, your rules</h3><p>Runs beside the CATIA Magic you already trust. Nothing new to expose to the network.</p></div>
+  </div>
+</div></section>
+
+<section id="install" aria-labelledby="sec-install"><div class="wrap">
+  <div class="shead"><span class="label">&sect;04 &middot; Install</span><h2 id="sec-install">Install</h2></div>
+  <div class="grid g3">
+    <div class="cell"><span class="num">1</span><h3>Install the server</h3><p><code>pip install ./server</code>, then create your MCP client config from <code>examples/.mcp.json.example</code> (see <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp/blob/main/docs/install.md">docs/install.md</a>).</p></div>
+    <div class="cell"><span class="num">2</span><h3>Place the plugin &amp; restart</h3><p>Copy <code>plugin/</code> into your CATIA Magic user plugins directory and restart MSOSA. This step runs on your desktop app, so an agent cannot do it for you.</p></div>
+    <div class="cell"><span class="num">3</span><h3>Verify</h3><p>Call the <code>ping</code> tool. If it answers, the bridge is live. See <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp/blob/main/docs/configuration.md">configuration.md</a> if not.</p></div>
+  </div>
+  <div class="sheet" style="margin-top:1.5rem"><pre><span class="c"># install the server (from the repo root), then place the plugin and restart MSOSA</span>
+pip install ./server</pre></div>
+  <p class="lead" style="margin-top:1.5rem">Prefer your AI agent do it? The <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp#install-with-your-ai-agent">README</a> carries a paste-in install prompt. Already installed? The <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp/blob/main/docs/usage.md">usage guide</a> walks the first session and the everyday workflows.</p>
+</div></section>
+
+<section id="tiers" aria-labelledby="sec-tiers"><div class="wrap">
+  <div class="shead"><span class="label">&sect;05 &middot; Licence tiers</span><h2 id="sec-tiers">Licence tiers</h2></div>
+  <p class="lead">Start free with read-only access, no licence file. Upgrade when you want the
+    AI to <em>change</em> the model, not just read it.</p>
+  <div class="grid g3" style="margin-top:1.5rem">
+    <div class="cell"><span class="label">FREE</span><h3>Read &amp; audit</h3><p>Query, navigate, audit, and report on the live model. No licence file required.</p></div>
+    <div class="cell"><span class="label">PRO</span><h3>Author &amp; edit</h3><p>Full write access: create and modify blocks, ports, requirements, relationships, and diagrams through your agent. Licence file required.</p></div>
+    <div class="cell"><span class="label">ENTERPRISE</span><h3>Script &amp; scale</h3><p>Everything in PRO plus dangerous writes and Groovy scripting for power workflows. Licence file required.</p></div>
+  </div>
+</div></section>
+
+<section id="upgrade" aria-labelledby="sec-upgrade"><div class="wrap">
+  <div class="sheet">
+    <div class="shead"><span class="label">Upgrade</span><h2 id="sec-upgrade">Let the AI write to the model, not just read it.</h2></div>
+    <p class="lead">The free tier reads your model. A PRO licence lets your agent author and refactor it:
+      create requirements, wire allocations, fix findings, draft diagrams. ENTERPRISE adds
+      scripting for repeatable, large-scale changes.</p>
+    <div class="cta" style="margin-top:1.5rem">
+      <a class="btn btn-primary" href="mailto:support@jgsystemsconsulting.com?subject=PRO%20licence%20enquiry%20-%20jgs-magic-sysmlv1-mcp">Get a PRO licence <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost" href="licensing.html">Compare tiers <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="tblock">
+    <div><span class="label">Product</span><b>jgs-magic-sysmlv1-mcp</b></div>
+    <div><span class="label">Rev</span><b>0.1.2</b></div>
+    <div><span class="label">Licence</span><b>Proprietary</b></div>
+    <div><span class="label">Repository</span><b><a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp">github.com/jgsystemsconsulting</a></b></div>
+    <div><span class="label">Owner</span><b>JG Systems Consulting Ltd</b></div>
+  </div>
+  <p class="foot-note">&copy; 2026 JG Systems Consulting Ltd. All Rights Reserved. Proprietary:
+     see <a href="https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-mcp/blob/main/LICENSE">LICENSE</a> and
+     <a href="licensing.html">Licence &amp; tiers</a>. Licence enquiries:
+     <a href="https://labs.jgsystemsconsulting.com/licensing.html">labs.jgsystemsconsulting.com/licensing.html</a>.
+     Requires CATIA Magic Systems of Systems Architect 2026x. REV 0.1.2.</p>
+</div></footer>
+
+</body>
+</html>
