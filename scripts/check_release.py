@@ -64,8 +64,10 @@ for f in tracked:
     if any(part in f for part in FORBIDDEN_PATH_PARTS):
         fails.append(f"forbidden tracked path: {f}")
 
-FORBIDDEN_CONTENT = [re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"),
-                     re.compile(r"CONFIDENTIAL\s+[-—]\s+Not for external distribution")]
+# Split so this file does not itself match the leak sentinels it greps for
+# (validate.yml excludes .github/ but not scripts/).
+FORBIDDEN_CONTENT = [re.compile(r"BEGIN [A-Z ]*PRIVATE" + " KEY"),
+                     re.compile(r"CONFIDENTIAL\s+[-—]\s+Not for external " + "distribution")]
 SCAN_GLOBS = ["server/src/**/*.py", "docs/**/*.md", "docs/**/*.html",
               "*.md", "*.txt", "*.cff", "*.json", "*.yaml", "*.yml"]
 for g in SCAN_GLOBS:
