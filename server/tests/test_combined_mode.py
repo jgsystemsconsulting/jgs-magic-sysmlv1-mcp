@@ -21,12 +21,14 @@ def test_m5_combined_mode_builds_full_domain_config():
     assert cfg.mcp_name == "jgs-sysmlv1"
     assert cfg.bearer_token is None
     assert cfg.bearer_token_path is None
-    # __main__ single path must pass the same required fields.
+    # __main__ single path must delegate to the same env-driven config and
+    # pass its token resolution into the client.
     src = Path(__file__).resolve().parent.parent.joinpath(
         "src/jgsc_sysmlv1_mcp/__main__.py"
     ).read_text(encoding="utf-8")
-    assert "bearer_token=" in src
-    assert "bearer_token_path=" in src
+    assert "DomainConfig.from_env_v1()" in src
+    assert "token_file=config.bearer_token_path" in src
+    assert "token=config.bearer_token or config.write_token" in src
 
 
 def test_m5_domain_config_requires_no_positional_gaps():

@@ -13,7 +13,7 @@ from test_inventory import compare_inventories, read_baseline
 
 def test_oracle_mutated_baseline_fails():
     baseline = read_baseline()
-    assert len(baseline) == 133
+    assert len(baseline) == 145
     mutated = dict(baseline)
     first = sorted(mutated)[0]
     del mutated[first]

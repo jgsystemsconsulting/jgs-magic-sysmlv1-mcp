@@ -29,7 +29,7 @@ def compare_inventories(baseline: dict, live: dict) -> dict:
     added = set(live) - set(baseline) - {"get_edit_history"}
     known = {
         "enable_writes_from_env",
-        "get_element_edit_history",
+        "get_edit_history",
         "get_edit_history",
         "disable_writes_from_env",
         "enable_dev_mode_from_env",
@@ -96,4 +96,4 @@ def test_inventory_no_removals_or_signature_changes():
 
 
 def test_baseline_covers_head_tool_count():
-    assert len(read_baseline()) == 133
+    assert len(read_baseline()) == 145

@@ -34,7 +34,7 @@ def register_lifecycle_v1_tools(server: DomainServer) -> None:
     @server.mcp.tool()
     async def get_edit_history(max_entries: int = 20) -> dict[str, Any]:
         """Return recent edit history (undo stack) from the open project."""
-        return await server.client.get_edit_history_stack(max_entries=max_entries)
+        return await server.client.get_edit_history(max_entries=max_entries)
 
     @server.mcp.tool()
     async def undo() -> dict[str, Any]:

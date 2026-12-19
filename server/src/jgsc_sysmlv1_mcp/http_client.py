@@ -240,11 +240,13 @@ class HttpClient:
         import json as _json
         raw = wrapper.get("result")
         try:
-            return _json.loads(raw) if isinstance(raw, str) else raw
+            data = _json.loads(raw) if isinstance(raw, str) else raw
         except _json.JSONDecodeError as exc:
             raise RuntimeError(
                 f"Template '{template_name}' returned non-JSON result: {raw[:200]!r}"
             ) from exc
+        _raise_on_error_map(data, template_name)
+        return data
 
     # -----------------------------------------------------------------
     # Read template methods
@@ -641,3 +643,44 @@ class HttpClient:
                 "detail": resp.text[:500],
             }
         raise problem_to_exception(problem)
+
+
+_BRIDGE_ERROR_PREFIX = "https://jgs-sysmlv1-bridge/errors/"
+
+
+def _raise_on_error_map(data, template_name) -> None:
+    """Raise BridgeError on error-shaped template result maps (REQ-47, M-0)."""
+    if not isinstance(data, dict):
+        return
+    err = data.get("error")
+    if isinstance(err, str) and err.strip():
+        raise problem_to_exception({
+            "type": _BRIDGE_ERROR_PREFIX + "template-error",
+            "title": "Template '%s' returned error map" % template_name,
+            "status": 500,
+            "detail": err[:500],
+        })
+    status = data.get("status")
+    if isinstance(status, int) and status >= 400:
+        raise problem_to_exception({
+            "type": _BRIDGE_ERROR_PREFIX + "template-error",
+            "title": "Template '%s' returned status %s" % (template_name, status),
+            "status": status,
+            "detail": str(data.get("detail", data.get("title", "")))[:500],
+        })
+    if isinstance(data.get("title"), str) and isinstance(data.get("detail"), str):
+        if data.get("title").strip() and data.get("detail").strip():
+            raise problem_to_exception({
+                "type": str(data.get("type", _BRIDGE_ERROR_PREFIX + "template-error")),
+                "title": str(data.get("title")),
+                "status": int(data.get("status", 500) or 500),
+                "detail": str(data.get("detail"))[:500],
+            })
+    ptype = data.get("type")
+    if isinstance(ptype, str) and ptype.startswith(_BRIDGE_ERROR_PREFIX):
+        raise problem_to_exception({
+            "type": ptype,
+            "title": str(data.get("title", "bridge error")),
+            "status": int(data.get("status", 500) or 500),
+            "detail": str(data.get("detail", ""))[:500],
+        })

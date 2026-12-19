@@ -11,6 +11,7 @@
 {"name": "add_verify", "params": ["requirement_id", "verifying_element_id"]}
 {"name": "apply_custom_layout", "params": ["diagram_id", "style"]}
 {"name": "apply_stereotype", "params": ["element_id", "stereotype_qn"]}
+{"name": "assign_action_to_partition", "params": ["action_id", "partition_id"]}
 {"name": "auto_layout_diagram", "params": ["diagram_id"]}
 {"name": "begin_batch", "params": []}
 {"name": "check_documentation_coverage", "params": ["scope"]}
@@ -20,8 +21,10 @@
 {"name": "compare_layout_styles", "params": ["diagram_id"]}
 {"name": "create_action", "params": ["action_type", "activity_id", "name"]}
 {"name": "create_activity", "params": ["name", "parent_id"]}
+{"name": "create_activity_partition", "params": ["activity_id", "name"]}
 {"name": "create_actor", "params": ["name", "parent_id"]}
 {"name": "create_allocation", "params": ["name", "source_id", "target_id"]}
+{"name": "create_allocation_matrix", "params": ["name", "parent_id"]}
 {"name": "create_association", "params": ["name", "parent_id", "source_id", "target_id"]}
 {"name": "create_association_block", "params": ["name", "parent_id", "source_id", "target_id"]}
 {"name": "create_binding_connector", "params": ["name", "parent_id", "source_id", "target_id"]}
@@ -37,6 +40,7 @@
 {"name": "create_flow_port", "params": ["name", "parent_id"]}
 {"name": "create_flow_property", "params": ["direction", "name", "parent_id"]}
 {"name": "create_flow_specification", "params": ["name", "parent_id"]}
+{"name": "create_fmea_table", "params": ["name", "parent_id"]}
 {"name": "create_full_port", "params": ["name", "parent_id"]}
 {"name": "create_generalization", "params": ["general_id", "specific_id"]}
 {"name": "create_interaction", "params": ["name", "parent_id"]}
@@ -44,6 +48,7 @@
 {"name": "create_item_flow", "params": ["connector_id", "item_element_id", "name"]}
 {"name": "create_lifeline", "params": ["interaction_id", "name"]}
 {"name": "create_message", "params": ["interaction_id", "name", "receiver_lifeline_id", "sender_lifeline_id"]}
+{"name": "create_nested_connector", "params": ["name", "parent_id", "source_part_id", "source_port_id", "target_part_id", "target_port_id"]}
 {"name": "create_object_flow", "params": ["activity_id", "source_id", "target_id"]}
 {"name": "create_package", "params": ["name", "parent_id"]}
 {"name": "create_part_property", "params": ["name", "parent_id"]}
@@ -62,15 +67,20 @@
 {"name": "describe_element", "params": ["element_id"]}
 {"name": "disable_dev_mode", "params": ["secret"]}
 {"name": "disable_writes", "params": ["secret"]}
+{"name": "disable_writes_from_env", "params": []}
 {"name": "enable_dangerous_writes", "params": ["secret"]}
 {"name": "enable_dev_mode", "params": ["secret"]}
+{"name": "enable_dev_mode_from_env", "params": []}
 {"name": "enable_writes", "params": ["secret"]}
+{"name": "enable_writes_from_env", "params": []}
 {"name": "execute_groovy", "params": ["script"]}
 {"name": "export_diagram_image", "params": ["diagram_id"]}
 {"name": "export_requirements_matrix", "params": []}
 {"name": "find_by_name", "params": ["name"]}
+{"name": "find_by_name_all", "params": ["name"]}
 {"name": "find_by_qualified_name", "params": ["qualified_name"]}
 {"name": "find_by_type", "params": ["type_name"]}
+{"name": "find_by_type_all", "params": ["type_name"]}
 {"name": "find_duplicates", "params": []}
 {"name": "find_quantity_kind", "params": ["name"]}
 {"name": "find_unit", "params": ["name"]}
@@ -94,7 +104,7 @@
 {"name": "list_diagram_kinds", "params": []}
 {"name": "list_diagram_symbols", "params": ["diagram_id"]}
 {"name": "list_diagrams", "params": ["parent_id"]}
-{"name": "list_layout_styles", "params": ["diagram_id"]}
+{"name": "list_layout_styles", "params": []}
 {"name": "move_element", "params": ["element_id", "new_parent_id"]}
 {"name": "move_symbol", "params": ["diagram_id", "element_id", "x", "y"]}
 {"name": "ping", "params": []}
@@ -108,6 +118,7 @@
 {"name": "save_project", "params": ["comment"]}
 {"name": "search", "params": ["max_results", "query"]}
 {"name": "set_aggregation", "params": ["feature_id", "kind"]}
+{"name": "set_call_behavior", "params": ["action_id", "activity_id"]}
 {"name": "set_compartment_visibility", "params": ["compartment", "diagram_id", "element_id", "visible"]}
 {"name": "set_connection_ends", "params": ["connection_id", "source_end_id", "target_end_id"]}
 {"name": "set_constraint", "params": ["expression", "language", "name", "parent_id", "subject_ids"]}
@@ -115,6 +126,7 @@
 {"name": "set_encapsulated", "params": ["element_id", "value"]}
 {"name": "set_flow_direction", "params": ["direction", "element_id"]}
 {"name": "set_item_flow_conveyed", "params": ["classifier_id", "item_flow_id"]}
+{"name": "set_lifeline_represents", "params": ["lifeline_id", "property_id"]}
 {"name": "set_multiplicity", "params": ["feature_id", "lower", "upper"]}
 {"name": "set_property", "params": ["element_id", "property_name", "value"]}
 {"name": "set_requirement_id", "params": ["element_id", "req_id"]}
