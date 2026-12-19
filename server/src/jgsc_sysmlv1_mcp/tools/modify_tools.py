@@ -76,7 +76,11 @@ def register_modify_v1_tools(server: DomainServer) -> None:
 
     @server.mcp.tool()
     async def set_value_type_unit(element_id: str, unit_id: str) -> dict[str, Any]:
-        """Set the unit of a SysML ValueType element."""
+        """Set the unit of a SysML ValueType element. An empty unit_id returns
+        invalid_input (find_unit found no unit); zero bridge calls made."""
+        if not isinstance(unit_id, str) or not unit_id.strip():
+            return {"status": "invalid_input",
+                    "detail": "unit_id is empty (find_unit found no unit); zero bridge calls made."}
         return await server.client.set_value_type_unit(element_id, unit_id)
 
     @server.mcp.tool()
