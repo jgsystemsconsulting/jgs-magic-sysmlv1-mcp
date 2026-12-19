@@ -40,7 +40,7 @@
 
 <meta property="og:title" content="Tool reference: JGS SysML v1 MCP Bridge">
 
-<meta property="og:description" content="133 MCP tools for live SysML v1 models in CATIA Magic, by category and licence tier.">
+<meta property="og:description" content="145 MCP tools for live SysML v1 models in CATIA Magic, by category and licence tier.">
 
 <meta property="og:url" content="https://jgsystemsconsulting.github.io/jgs-magic-sysmlv1-mcp/tools.html">
 
@@ -48,7 +48,7 @@
 
 <meta name="twitter:title" content="Tool reference: JGS SysML v1 MCP Bridge">
 
-<meta name="twitter:description" content="133 MCP tools by category and tier: FREE, PRO, ENTERPRISE.">
+<meta name="twitter:description" content="145 MCP tools by category and tier: FREE, PRO, ENTERPRISE.">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
@@ -98,7 +98,7 @@
 
 <div class="hero"><div class="wrap">
 
-  <h1 id="page-title">133 MCP tools for your SysML v1 model.</h1>
+  <h1 id="page-title">145 MCP tools for your SysML v1 model.</h1>
 
   <p>
 
@@ -116,7 +116,7 @@
 
   <div class="counts">
 
-    <div><div class="n">133</div><div class="k">Tools total</div></div>
+    <div><div class="n">145</div><div class="k">Tools total</div></div>
 
     <div><div class="n">39</div><div class="k">FREE</div></div>
 
@@ -152,13 +152,13 @@
 
       <a href="#lifecycle-tools">Lifecycle Tools <span class="ct">7</span></a>
 
-      <a href="#safety-tools">Safety Tools <span class="ct">5</span></a>
+      <a href="#safety-tools">Safety Tools <span class="ct">8</span></a>
 
       <a href="#batch-tools">Batch Tools <span class="ct">3</span></a>
 
-      <a href="#read-tools">Read Tools <span class="ct">17</span></a>
+      <a href="#read-tools">Read Tools <span class="ct">19</span></a>
 
-      <a href="#write-tools">Write Tools <span class="ct">41</span></a>
+      <a href="#write-tools">Write Tools <span class="ct">40</span></a>
 
       <a href="#modify-tools">Modify Tools <span class="ct">16</span></a>
 
@@ -166,11 +166,12 @@
 
       <a href="#quality-tools">Quality Tools <span class="ct">11</span></a>
 
-      <a href="#diagram-tools">Diagram Tools <span class="ct">18</span></a>
+      <a href="#diagram-tools">Diagram Tools <span class="ct">19</span></a>
 
       <a href="#macro-tools">Macro Tools <span class="ct">1</span></a>
 
       <a href="#v1-vocabulary-tools">V1 Vocabulary Tools <span class="ct">9</span></a>
+      <a href="#groovy-ext-tools">Groovy-Backed Tools <span class="ct">7</span></a>
 
   </div></nav>
 
@@ -204,7 +205,7 @@
 
     <section class="cat" id="safety-tools" aria-labelledby="safety-tools-h"><div class="wrap">
 
-      <div class="shead"><span class="label">&sect;02</span><h2 id="safety-tools-h">Safety Tools <span class="ct">5</span></h2></div>
+      <div class="shead"><span class="label">&sect;02</span><h2 id="safety-tools-h">Safety Tools <span class="ct">8</span></h2></div>
 
       <div class="tbl-scroll"><table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Tier</th></tr></thead>
 
@@ -219,6 +220,12 @@
           <tr data-tier="PRO"><td><code>enable_dev_mode</code></td><td>Enable developer mode. Requires the write secret.</td><td><span class="badge b-PRO">PRO</span></td></tr>
 
           <tr data-tier="PRO"><td><code>disable_dev_mode</code></td><td>Disable developer mode. Requires the write secret.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>enable_writes_from_env</code></td><td>Enable write operations using the server-side write secret. Reads JGS_V1_WRITE_SECRET from the MCP server process environment (server.config.write_token). Never exposes the secret to the caller. If unset, returns a diagnostic and calls no bridge route.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>disable_writes_from_env</code></td><td>Disable write operations using the server-side write secret.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>enable_dev_mode_from_env</code></td><td>Enable developer mode using the server-side dev secret. Reads JGS_V1_DEV_SECRET from the MCP server process environment. Never LLM-visible. If absent, returns a diagnostic and calls no bridge.</td><td><span class="badge b-PRO">PRO</span></td></tr>
 
         </tbody></table></div>
 
@@ -244,7 +251,7 @@
 
     <section class="cat" id="read-tools" aria-labelledby="read-tools-h"><div class="wrap">
 
-      <div class="shead"><span class="label">&sect;04</span><h2 id="read-tools-h">Read Tools <span class="ct">17</span></h2></div>
+      <div class="shead"><span class="label">&sect;04</span><h2 id="read-tools-h">Read Tools <span class="ct">19</span></h2></div>
 
       <div class="tbl-scroll"><table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Tier</th></tr></thead>
 
@@ -254,7 +261,11 @@
 
           <tr data-tier="FREE"><td><code>find_by_name</code></td><td>Find all elements whose name contains the given string. Returns list of matches.</td><td><span class="badge b-FREE">FREE</span></td></tr>
 
+          <tr data-tier="PRO"><td><code>find_by_name_all</code></td><td>Find all elements by name substring, paging past the 50-hit truncate. {"matches": [...], "truncated": bool, "count": int}.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
           <tr data-tier="FREE"><td><code>find_by_type</code></td><td>Find all elements matching a SysML v1 type name (e.g. Block, Requirement, FlowPort).</td><td><span class="badge b-FREE">FREE</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>find_by_type_all</code></td><td>Find all elements by type, paging past the 50-hit truncate. Same shape as find_by_name_all.</td><td><span class="badge b-PRO">PRO</span></td></tr>
 
           <tr data-tier="FREE"><td><code>find_by_qualified_name</code></td><td>Find an element by its fully-qualified name (e.g. `Model::Package::Block`).</td><td><span class="badge b-FREE">FREE</span></td></tr>
 
@@ -290,7 +301,7 @@
 
     <section class="cat" id="write-tools" aria-labelledby="write-tools-h"><div class="wrap">
 
-      <div class="shead"><span class="label">&sect;05</span><h2 id="write-tools-h">Write Tools <span class="ct">41</span></h2></div>
+      <div class="shead"><span class="label">&sect;05</span><h2 id="write-tools-h">Write Tools <span class="ct">40</span></h2></div>
 
       <div class="tbl-scroll"><table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Tier</th></tr></thead>
 
@@ -484,7 +495,7 @@
 
     <section class="cat" id="diagram-tools" aria-labelledby="diagram-tools-h"><div class="wrap">
 
-      <div class="shead"><span class="label">&sect;09</span><h2 id="diagram-tools-h">Diagram Tools <span class="ct">18</span></h2></div>
+      <div class="shead"><span class="label">&sect;09</span><h2 id="diagram-tools-h">Diagram Tools <span class="ct">19</span></h2></div>
 
       <div class="tbl-scroll"><table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Tier</th></tr></thead>
 
@@ -573,6 +584,33 @@
         </tbody></table></div>
 
     </div></section>
+
+    <section class="cat" id="groovy-ext-tools" aria-labelledby="groovy-ext-tools-h"><div class="wrap">
+
+      <div class="shead"><span class="label">&sect;12</span><h2 id="groovy-ext-tools-h">Groovy-Backed Tools <span class="ct">7</span></h2></div>
+
+      <div class="tbl-scroll"><table class="tools"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Tier</th></tr></thead>
+
+        <tbody>
+
+          <tr data-tier="PRO"><td><code>create_activity_partition</code></td><td>Create an ActivityPartition swimlane under an Activity (dev mode required).</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>assign_action_to_partition</code></td><td>Place an Action node in an ActivityPartition (dev mode required).</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>set_lifeline_represents</code></td><td>Bind a Lifeline to an S2 part property via represents (dev mode required).</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>set_call_behavior</code></td><td>Set a CallBehaviorAction behavior link to an Activity (dev mode required).</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>create_allocation_matrix</code></td><td>Create an Allocation Matrix diagram if the live probe proved it reachable.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>create_nested_connector</code></td><td>Create a connector with partWithPort ends for port-on-part IBD links.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+          <tr data-tier="PRO"><td><code>create_fmea_table</code></td><td>Create an FMEA table under a package when CSRA is reachable (dev mode required). Returns status csra_absent when the CSRA FMEA table is not reachable; nothing is created and the native Requirement tier stands.</td><td><span class="badge b-PRO">PRO</span></td></tr>
+
+        </tbody></table></div>
+
+    </div></section>
+
 
 
 

@@ -249,6 +249,21 @@ SysML v1 typed convenience wrappers over `create_element`. Source: `v1_tools.py`
 
 ---
 
-> **Note on duplicates:** `list_layout_styles`, `compare_layout_styles`, and `get_edit_history` are registered in both `write_tools.py` and `diagram_tools.py`/`lifecycle_tools.py`. The 136 total above counts raw registrations. Unique tool names: 133.
+> **Note on duplicates:** none. `list_layout_styles` and `compare_layout_styles` live in `diagram_tools.py` only and `get_edit_history` in `lifecycle_tools.py` only. The table above lists 145 unique tool names.
 
-<!-- total: 136 tools -->
+## Groovy-Backed Tools
+
+Fixed-template Groovy routes through `execute_groovy`; ids and names are single-quoted
+literals with strict validation. All require dev mode.
+
+| Tool | What it does | Tier |
+|---|---|---|
+| `create_activity_partition` | Create an ActivityPartition swimlane under an Activity (dev mode required). | PRO |
+| `assign_action_to_partition` | Place an Action node in an ActivityPartition (dev mode required). | PRO |
+| `set_lifeline_represents` | Bind a Lifeline to an S2 part property via represents (dev mode required). | PRO |
+| `set_call_behavior` | Set a CallBehaviorAction behavior link to an Activity (dev mode required). | PRO |
+| `create_allocation_matrix` | Create an Allocation Matrix diagram if the live probe proved it reachable. | PRO |
+| `create_nested_connector` | Create a connector with partWithPort ends for port-on-part IBD links. | PRO |
+| `create_fmea_table` | Create an FMEA table under a package when CSRA is reachable (dev mode required). Returns status csra_absent when the CSRA FMEA table is not reachable; nothing is created and the native Requirement tier stands. | PRO |
+
+<!-- total: 145 tools -->
