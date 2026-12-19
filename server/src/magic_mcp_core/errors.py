@@ -61,6 +61,11 @@ _TYPE_MAP: dict[str, type[BridgeError]] = {
 }
 
 
+def problem_slug(problem: dict[str, Any]) -> str:
+    """Return the slug suffix after the last `/` in the problem type URI."""
+    return str(problem.get("type", "")).rsplit("/", 1)[-1]
+
+
 def problem_to_exception(problem: dict[str, Any]) -> BridgeError:
     """Map an RFC 7807 Problem dict to a typed BridgeError."""
     # Malformed problem docs degrade to a plain BridgeError (status 0) instead of

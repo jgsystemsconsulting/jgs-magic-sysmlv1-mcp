@@ -80,7 +80,7 @@ def register_diagram_v1_tools(server: DomainServer) -> None:
     @server.mcp.tool()
     async def list_layout_styles() -> dict[str, Any]:
         """Return supported diagram layout styles."""
-        return await server.client.list_layout_styles()
+        return await server.client._list_layout_styles_no_arg()
 
     @server.mcp.tool()
     async def compare_layout_styles(diagram_id: str) -> dict[str, Any]:

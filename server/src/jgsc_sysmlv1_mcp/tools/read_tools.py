@@ -29,6 +29,19 @@ def register_read_v1_tools(server: DomainServer) -> None:
         return await server.client.find_by_type(type_name)
 
     @server.mcp.tool()
+    async def find_by_name_all(name: str) -> dict[str, Any]:
+        """Find all elements by name substring, paging past the 50-hit truncate.
+
+        {"matches": [...], "truncated": bool, "count": int}.
+        """
+        return await _paged_find(server.client.find_by_name, name=name)
+
+    @server.mcp.tool()
+    async def find_by_type_all(type_name: str) -> dict[str, Any]:
+        """Find all elements by type, paging past the 50-hit truncate. Same shape as find_by_name_all."""
+        return await _paged_find(server.client.find_by_type, type_name=type_name)
+
+    @server.mcp.tool()
     async def find_by_qualified_name(qualified_name: str) -> dict[str, Any]:
         """Find an element by its fully-qualified name (e.g. 'Model::Package::Block')."""
         return await server.client.find_by_qualified_name(qualified_name)
@@ -98,3 +111,13 @@ def register_read_v1_tools(server: DomainServer) -> None:
         """Search the model for SysML QuantityKind-stereotyped elements by name substring."""
         return await server.client.find_quantity_kind(name)
 
+
+
+async def _paged_find(fn, **base) -> dict[str, Any]:
+    """Single template call, max_results 5000. Reads bridge `results` key."""
+    page = await fn(max_results=5000, **base)
+    matches = page.get("results", [])
+    if not isinstance(matches, list):
+        matches = []
+    truncated = bool(page.get("truncated", False))
+    return {"matches": matches, "count": len(matches), "truncated": truncated}

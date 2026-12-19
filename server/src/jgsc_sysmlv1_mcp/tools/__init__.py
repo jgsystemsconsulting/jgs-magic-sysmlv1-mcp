@@ -16,6 +16,7 @@ from .quality_tools import register_quality_v1_tools
 from .safety_tools import register_safety_v1_tools
 from .batch_tools import register_batch_v1_tools
 from .macro_tools import register_macro_v1_tools
+from .groovy_ext_tools import register_groovy_ext_v1_tools
 
 __all__ = ["register_all_v1_tools"]
 
@@ -33,3 +34,4 @@ def register_all_v1_tools(server: DomainServer) -> None:
     register_safety_v1_tools(server)
     register_batch_v1_tools(server)
     register_macro_v1_tools(server)
+    register_groovy_ext_v1_tools(server)

@@ -27,10 +27,10 @@ def register_macro_v1_tools(server: DomainServer) -> None:
     ) -> str:
         """Execute Groovy script inside CATIA Magic's JVM with full SysML v1 API access. \
 Requires dev mode active on the plugin side (see enable_dev_mode). Dev mode is a \
-plugin-lifetime capability: it can only be enabled if JGS_V2_DEV_SECRET was set in \
+plugin-lifetime capability: it can only be enabled if JGS_V1_DEV_SECRET was set in \
 the CATIA Magic process environment at startup, and the client must supply the \
 matching secret value to enable_dev_mode. Dev mode is independent of licence tier: \
-a FREE-tier client whose plugin was launched with JGS_V2_DEV_SECRET set can still \
+a FREE-tier client whose plugin was launched with JGS_V1_DEV_SECRET set can still \
 enable dev mode and call execute_groovy. The env var is the security control.
 
 A 'helpers' object is pre-loaded with convenience methods for the v1 (UML/MagicDraw-profile) API.
