@@ -28,7 +28,11 @@ def test_m5_combined_mode_builds_full_domain_config():
     ).read_text(encoding="utf-8")
     assert "DomainConfig.from_env_v1()" in src
     assert "token_file=config.bearer_token_path" in src
-    assert "token=config.bearer_token or config.write_token" in src
+    # config already falls back to the write secret when no env token and no
+    # token file exist. Passing it here made the static token override the
+    # rotating token file, so the bridge answered 401 on every call (live 2026-12-19).
+    assert "token=config.bearer_token," in src
+    assert "or config.write_token" not in src
 
 
 def test_m5_domain_config_requires_no_positional_gaps():

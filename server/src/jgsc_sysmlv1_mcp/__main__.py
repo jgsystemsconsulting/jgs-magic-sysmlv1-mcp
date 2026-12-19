@@ -21,7 +21,7 @@ def _build_v1_domain_server():
     config = DomainConfig.from_env_v1()
     client = HttpClient(
         config.endpoint,
-        token=config.bearer_token or config.write_token,
+        token=config.bearer_token,
         token_file=config.bearer_token_path,
     )
     server = DomainServer(config, client=client)
