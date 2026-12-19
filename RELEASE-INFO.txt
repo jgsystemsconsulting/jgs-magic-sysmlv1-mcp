@@ -1,8 +1,8 @@
 Product: jgs-magic-sysmlv1-mcp
-Version: 0.1.2
-Tag: v0.1.2
+Version: 0.1.3
+Tag: v0.1.3
 
 product=jgs-magic-sysmlv1-mcp
-version=0.1.2
-built_at=2026-12-11T06:35:34Z
-tag=v0.1.2
+version=0.1.3
+built_at=2026-12-19T12:38:05Z
+tag=v0.1.3

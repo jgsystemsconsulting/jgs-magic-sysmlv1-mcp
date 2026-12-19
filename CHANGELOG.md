@@ -8,6 +8,20 @@ All notable changes to the JGS SysML v1 MCP Bridge are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.3] - 2026-12-19
+
+### Added
+- Additive tool family (tools 133 to 145) for SysML v1 structure: parts, interface blocks, flow properties, ports, connectors, item flows, associations, call behavior, constraint expressions and properties, nested bindings, value type units, state machines and allocation matrices.
+- Groovy-backed tools (`create_nested_connector`, `create_activity_partition`, `assign_action_to_partition`, `set_lifeline_represents`, `set_call_behavior`, `create_allocation_matrix`) and `create_fmea_table`, which proves its parent and returns `csra_absent` until a live safety analyzer FMEA table is available.
+- Offline test suite for the new tools and a tool inventory baseline (145 tools) that fails on removals or signature changes.
+- Architecture spec and pins under `.ael/`.
+
+### Fixed
+- The server sent the write secret as a static bearer token whenever `JGS_V1_WRITE_SECRET` was set and `JGS_V1_TOKEN` was not, so the rotating token file was ignored and the bridge answered 401 on every call. `__main__.py`, `server.py` and `bridge_client.py` now pass `config.bearer_token` only; `DomainConfig.from_env_v1()` already falls back to the write secret when neither an env token nor a token file exists. Found in the first live run against MSOSA 2026x on 2026-12-19.
+- `set_value_type_unit` returns an `invalid_input` status instead of raising when `unit_id` is empty (`find_unit` found no unit), so a recipe records a gap and continues.
+- Error-map raising ported onto the client; `get_edit_history` and `list_layout_styles` call the right client methods.
+- Tool reference on the website lists 145 tools with the Groovy-backed family.
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed
