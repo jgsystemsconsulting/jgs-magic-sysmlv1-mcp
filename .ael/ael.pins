@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "operation.licence_tool::verify": {
+      "signatures": {
+        "tools::verify_licence::verify": {
+          "file": "tools/verify_licence.py",
+          "signature_hash": "1799ff60b272648cd81ccfb15a741db2f500b2f24322c5fe95a2d2ffc2d8d3bd"
+        }
+      }
+    },
+    "operation.magic_mcp_core::problem_to_exception": {
+      "signatures": {
+        "server::src::magic_mcp_core::errors::problem_to_exception": {
+          "file": "server/src/magic_mcp_core/errors.py",
+          "signature_hash": "d01d7585e8e42194057f5dd950b3a77d8c8f6f965ab8ac100babc41c0900cf05"
+        }
+      },
+      "verifier_symbols": {
+        "server::tests::test_error_maps::test_404_problem_map_raises": {
+          "file": "server/tests/test_error_maps.py",
+          "signature_hash": "28505ba8e8d5a8ee3361240e5d365c952063f34c1c5e5bcdcdcfd4414800bcde",
+          "body_hash": "c31afbc99d9f0a7d89b33554231a8cfded05c37f71279a3125c35f3d5f6b83c0"
+        },
+        "server::tests::test_error_maps::test_error_key_raises": {
+          "file": "server/tests/test_error_maps.py",
+          "signature_hash": "dc2f7c8affa4fc0a186721d3b7597af17bee51bc5f8dfb4fc4c96ad4c6b47c0b",
+          "body_hash": "8421ea798accfcd3ef6e4252f6002b05d9471366ae0e31c06b9c55d5a88e4269"
+        },
+        "server::tests::test_error_maps::test_profile_unavailable_raises": {
+          "file": "server/tests/test_error_maps.py",
+          "signature_hash": "bd315bcb6d7e07309d7420cb48647e2d14a80c6f419bfbe50bb21ec8dc86d960",
+          "body_hash": "411fa9685c3b20a9eee5d68e59ad4ce45785feba94eb80339e828a87cd104198"
+        }
+      }
+    },
+    "operation.sysmlv1_server::build_server": {
+      "signatures": {
+        "server::src::jgsc_sysmlv1_mcp::server::build_server": {
+          "file": "server/src/jgsc_sysmlv1_mcp/server.py",
+          "signature_hash": "a6f9eb335a8f51c8fb77f00c319fd4e5c28da0abbc6a54a3061fa526664296c5"
+        }
+      },
+      "verifier_symbols": {
+        "server::tests::test_dispatch::test_m2_client_methods_distinct": {
+          "file": "server/tests/test_dispatch.py",
+          "signature_hash": "d24991577a1e7b28c1bf4911706045129c5d9c1ef1345b80e3225058e8c5dd22",
+          "body_hash": "d76e86aab4c8f6fc53be5fb5a908ff2e2bd68769761291c6a10b26f1c6c76415"
+        },
+        "server::tests::test_inventory::test_baseline_covers_head_tool_count": {
+          "file": "server/tests/test_inventory.py",
+          "signature_hash": "5ed6de279182cc0fdb35af0b1cefd3944e6c58b347d2b0339e6726f8d50e2704",
+          "body_hash": "a6bf3fb988c22b7bb62419f20a5748813c610f30fcd8faa595752cbea2daed47"
+        },
+        "server::tests::test_inventory::test_inventory_no_removals_or_signature_changes": {
+          "file": "server/tests/test_inventory.py",
+          "signature_hash": "d646c98e27e74e32436b76c3928192d4908046396e088ee57929c9a4d8b11f16",
+          "body_hash": "c5e1bd2b262907f14ea9195ad0af5e45774c988cf64e479f04d422733ab244a8"
+        }
+      }
+    }
+  }
+}
