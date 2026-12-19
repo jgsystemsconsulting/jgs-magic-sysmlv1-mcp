@@ -1,0 +1,133 @@
+{"name": "abort_batch", "params": ["batch_id"]}
+{"name": "add_copy", "params": ["source_id", "target_id"]}
+{"name": "add_dependency", "params": ["client_id", "name", "supplier_id"]}
+{"name": "add_derive", "params": ["derived_req_id", "source_req_id"]}
+{"name": "add_diagram_note", "params": ["diagram_id", "text", "x", "y"]}
+{"name": "add_path", "params": ["diagram_id", "relationship_id"]}
+{"name": "add_refine", "params": ["source_id", "target_id"]}
+{"name": "add_satisfy", "params": ["requirement_id", "satisfying_element_id"]}
+{"name": "add_symbol", "params": ["diagram_id", "element_id"]}
+{"name": "add_trace", "params": ["source_id", "target_id"]}
+{"name": "add_verify", "params": ["requirement_id", "verifying_element_id"]}
+{"name": "apply_custom_layout", "params": ["diagram_id", "style"]}
+{"name": "apply_stereotype", "params": ["element_id", "stereotype_qn"]}
+{"name": "auto_layout_diagram", "params": ["diagram_id"]}
+{"name": "begin_batch", "params": []}
+{"name": "check_documentation_coverage", "params": ["scope"]}
+{"name": "check_naming_conventions", "params": ["allowed_patterns", "scope"]}
+{"name": "check_requirement_coverage", "params": ["scope"]}
+{"name": "commit_batch", "params": ["batch_id"]}
+{"name": "compare_layout_styles", "params": ["diagram_id"]}
+{"name": "create_action", "params": ["action_type", "activity_id", "name"]}
+{"name": "create_activity", "params": ["name", "parent_id"]}
+{"name": "create_actor", "params": ["name", "parent_id"]}
+{"name": "create_allocation", "params": ["name", "source_id", "target_id"]}
+{"name": "create_association", "params": ["name", "parent_id", "source_id", "target_id"]}
+{"name": "create_association_block", "params": ["name", "parent_id", "source_id", "target_id"]}
+{"name": "create_binding_connector", "params": ["name", "parent_id", "source_id", "target_id"]}
+{"name": "create_block", "params": ["name", "parent_id"]}
+{"name": "create_combined_fragment", "params": ["interaction_id", "name", "operator"]}
+{"name": "create_connector", "params": ["name", "parent_id", "source_id", "target_id"]}
+{"name": "create_constraint_block", "params": ["name", "parent_id"]}
+{"name": "create_constraint_property", "params": ["constraint_block_id", "name", "parent_id"]}
+{"name": "create_control_flow", "params": ["activity_id", "source_id", "target_id"]}
+{"name": "create_diagram", "params": ["kind", "name", "parent_id"]}
+{"name": "create_element", "params": ["element_type", "name", "parent_id"]}
+{"name": "create_enumeration", "params": ["literals", "name", "parent_id"]}
+{"name": "create_flow_port", "params": ["name", "parent_id"]}
+{"name": "create_flow_property", "params": ["direction", "name", "parent_id"]}
+{"name": "create_flow_specification", "params": ["name", "parent_id"]}
+{"name": "create_full_port", "params": ["name", "parent_id"]}
+{"name": "create_generalization", "params": ["general_id", "specific_id"]}
+{"name": "create_interaction", "params": ["name", "parent_id"]}
+{"name": "create_interface_block", "params": ["name", "parent_id"]}
+{"name": "create_item_flow", "params": ["connector_id", "item_element_id", "name"]}
+{"name": "create_lifeline", "params": ["interaction_id", "name"]}
+{"name": "create_message", "params": ["interaction_id", "name", "receiver_lifeline_id", "sender_lifeline_id"]}
+{"name": "create_object_flow", "params": ["activity_id", "source_id", "target_id"]}
+{"name": "create_package", "params": ["name", "parent_id"]}
+{"name": "create_part_property", "params": ["name", "parent_id"]}
+{"name": "create_proxy_port", "params": ["name", "parent_id"]}
+{"name": "create_reference_property", "params": ["name", "parent_id"]}
+{"name": "create_region", "params": ["name", "parent_id"]}
+{"name": "create_requirement", "params": ["name", "parent_id"]}
+{"name": "create_root_model", "params": ["name"]}
+{"name": "create_state", "params": ["is_final", "is_initial", "name", "region_id"]}
+{"name": "create_state_machine", "params": ["name", "parent_id"]}
+{"name": "create_transition", "params": ["parent_id", "source_id", "target_id"]}
+{"name": "create_use_case", "params": ["name", "parent_id"]}
+{"name": "create_value_property", "params": ["name", "parent_id"]}
+{"name": "create_value_type", "params": ["name", "parent_id"]}
+{"name": "delete_element", "params": ["element_id"]}
+{"name": "describe_element", "params": ["element_id"]}
+{"name": "disable_dev_mode", "params": ["secret"]}
+{"name": "disable_writes", "params": ["secret"]}
+{"name": "enable_dangerous_writes", "params": ["secret"]}
+{"name": "enable_dev_mode", "params": ["secret"]}
+{"name": "enable_writes", "params": ["secret"]}
+{"name": "execute_groovy", "params": ["script"]}
+{"name": "export_diagram_image", "params": ["diagram_id"]}
+{"name": "export_requirements_matrix", "params": []}
+{"name": "find_by_name", "params": ["name"]}
+{"name": "find_by_qualified_name", "params": ["qualified_name"]}
+{"name": "find_by_type", "params": ["type_name"]}
+{"name": "find_duplicates", "params": []}
+{"name": "find_quantity_kind", "params": ["name"]}
+{"name": "find_unit", "params": ["name"]}
+{"name": "find_unused_types", "params": []}
+{"name": "generate_model_summary", "params": []}
+{"name": "get_allocations", "params": ["element_id"]}
+{"name": "get_edit_history", "params": ["max_entries"]}
+{"name": "get_element", "params": ["element_id"]}
+{"name": "get_element_structure", "params": ["element_id"]}
+{"name": "get_licence", "params": []}
+{"name": "get_model_metrics", "params": []}
+{"name": "get_ports", "params": ["element_id"]}
+{"name": "get_qualified_name", "params": ["element_id"]}
+{"name": "get_relationships", "params": ["element_id"]}
+{"name": "get_root_package", "params": []}
+{"name": "get_safety_state", "params": []}
+{"name": "get_standard_library_types", "params": []}
+{"name": "impact_analysis", "params": ["element_id"]}
+{"name": "list_applied_stereotypes", "params": ["element_id"]}
+{"name": "list_children", "params": ["parent_id"]}
+{"name": "list_diagram_kinds", "params": []}
+{"name": "list_diagram_symbols", "params": ["diagram_id"]}
+{"name": "list_diagrams", "params": ["parent_id"]}
+{"name": "list_layout_styles", "params": ["diagram_id"]}
+{"name": "move_element", "params": ["element_id", "new_parent_id"]}
+{"name": "move_symbol", "params": ["diagram_id", "element_id", "x", "y"]}
+{"name": "ping", "params": []}
+{"name": "populate_diagram", "params": ["diagram_id", "element_ids"]}
+{"name": "redo", "params": []}
+{"name": "remove_stereotype", "params": ["element_id", "stereotype_qn"]}
+{"name": "remove_symbol", "params": ["diagram_id", "element_id"]}
+{"name": "rename_element", "params": ["element_id", "new_name"]}
+{"name": "resize_symbol", "params": ["diagram_id", "element_id", "height", "width"]}
+{"name": "route_path", "params": ["diagram_id", "relationship_id", "routing_style"]}
+{"name": "save_project", "params": ["comment"]}
+{"name": "search", "params": ["max_results", "query"]}
+{"name": "set_aggregation", "params": ["feature_id", "kind"]}
+{"name": "set_compartment_visibility", "params": ["compartment", "diagram_id", "element_id", "visible"]}
+{"name": "set_connection_ends", "params": ["connection_id", "source_end_id", "target_end_id"]}
+{"name": "set_constraint", "params": ["expression", "language", "name", "parent_id", "subject_ids"]}
+{"name": "set_documentation", "params": ["documentation", "element_id"]}
+{"name": "set_encapsulated", "params": ["element_id", "value"]}
+{"name": "set_flow_direction", "params": ["direction", "element_id"]}
+{"name": "set_item_flow_conveyed", "params": ["classifier_id", "item_flow_id"]}
+{"name": "set_multiplicity", "params": ["feature_id", "lower", "upper"]}
+{"name": "set_property", "params": ["element_id", "property_name", "value"]}
+{"name": "set_requirement_id", "params": ["element_id", "req_id"]}
+{"name": "set_requirement_text", "params": ["element_id", "text"]}
+{"name": "set_state_action", "params": ["action_kind", "body", "state_id"]}
+{"name": "set_symbol_style", "params": ["diagram_id", "element_id", "style_properties"]}
+{"name": "set_transition_effect", "params": ["effect_body", "transition_id"]}
+{"name": "set_transition_guard", "params": ["guard_expression", "transition_id"]}
+{"name": "set_transition_trigger", "params": ["transition_id", "trigger_name"]}
+{"name": "set_type", "params": ["feature_id", "type_id"]}
+{"name": "set_value", "params": ["feature_id", "value"]}
+{"name": "set_value_type_unit", "params": ["element_id", "unit_id"]}
+{"name": "trace_requirement", "params": ["requirement_id"]}
+{"name": "undo", "params": []}
+{"name": "validate_model", "params": []}
+{"name": "walk_tree", "params": ["max_depth", "max_elements", "root_id"]}
